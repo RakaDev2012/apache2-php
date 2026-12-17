@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM php:8.5-apache
+FROM php:8.6-apache
 
 # Use PHP's production defaults and enable common Apache features.
 RUN set -eux; \

@@ -1,6 +1,6 @@
 # Apache 2 + PHP Docker image
 
-Image siap deploy berbasis **Docker Official Image `php:8.5-apache`**. Tag minor ini mengikuti patch PHP 8.5 terbaru yang diterbitkan upstream. Image menggunakan konfigurasi PHP production, OPcache, dan modul Apache `rewrite`, `headers`, serta `expires`. Apache menerima trafik pada **TCP port 80**, sesuai pengaturan Docker Apps Altare.
+Image siap deploy berbasis **Docker Official Image `php:8.6-apache`**, tag Apache untuk versi stabil terbaru. Tag minor ini mengikuti patch PHP 8.6 terbaru yang diterbitkan upstream. Image menggunakan konfigurasi PHP production, OPcache, dan modul Apache `rewrite`, `headers`, serta `expires`. Apache menerima trafik pada **TCP port 80**, sesuai pengaturan Docker Apps Altare.
 
 ## Isi repo
 
@@ -35,7 +35,7 @@ docker run --rm -p 8080:80 apache2-php:latest
 
 1. Hubungkan repo GitHub ini ke GitHub Actions (workflow `Build and publish Docker image` perlu diizinkan berjalan), lalu push ke branch `main`. Workflow akan build dan menerbitkan image untuk `linux/amd64` ke GHCR:
    `ghcr.io/rakadev2012/apache2-php:latest`
-2. Pada penerbitan pertama, buka GitHub **Packages → apache2-php → Package settings** dan ubah visibilitas ke **Public** agar Altare dapat pull image tanpa kredensial registry. Image pada repo ini bersifat umum; jangan masukkan kode atau rahasia privat ke dalamnya.
+2. Image GHCR saat ini sudah **Public**, sehingga Altare dapat pull tanpa kredensial registry. Jika visibilitas berubah, buka GitHub **Packages → apache2-php → Package settings** dan atur kembali ke **Public**. Jangan masukkan kode atau rahasia privat ke dalamnya.
 3. Di Altare pilih **Apps → New app → Docker image**, masukkan `ghcr.io/rakadev2012/apache2-php:latest`, lalu **Check**.
 4. Pilih **port `80`**, nama app, lokasi, dan ukuran; aktifkan **Update automatically** jika ingin Altare mengambil image baru saat tag berubah.
 5. Ganti `src/` dengan aplikasi PHP Anda dan push lagi ke `main`. Setiap push akan memperbarui tag `latest`.
@@ -56,6 +56,6 @@ Contoh halaman awal hanya menyatakan bahwa Apache/PHP aktif dan sengaja tidak me
 
 ## Catatan versi
 
-Image menggunakan tag resmi Docker Hub `php:8.5-apache`, yang diperbarui upstream ke patch release PHP 8.5 terbaru. Untuk build yang dapat direproduksi secara persis, pin base image ke digest upstream yang telah Anda verifikasi.
+Image menggunakan tag resmi Docker Hub `php:8.6-apache`, yang diperbarui upstream ke patch release PHP 8.6 terbaru. Untuk build yang dapat direproduksi secara persis, pin base image ke digest upstream yang telah Anda verifikasi.
 
 Referensi: [PHP Official Image](https://hub.docker.com/_/php) · [Altare Docker Apps](https://docs.altare.gg/apps/docker)
