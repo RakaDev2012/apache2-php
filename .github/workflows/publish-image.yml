@@ -17,6 +17,9 @@ jobs:
       contents: read
       packages: write
     steps:
+      - name: Configure repository object format
+        run: git config --global init.defaultObjectFormat sha256
+
       - name: Check out source
         uses: actions/checkout@v4
         with:
