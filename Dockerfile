@@ -1,10 +1,9 @@
 # syntax=docker/dockerfile:1
 FROM php:8.5-apache
 
-# Use PHP's production defaults, enable common Apache features, and add OPcache.
+# Use PHP's production defaults and enable common Apache features.
 RUN set -eux; \
     mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"; \
-    docker-php-ext-install -j"$(nproc)" opcache; \
     a2enmod rewrite headers expires; \
     printf '%s\n' \
       '<Directory /var/www/html>' \
